@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Build vehicle make and model reference index
+        run: node scripts/build-vehicle-reference.mjs
       - name: Read authorized feeds and detect changes
         run: node scripts/monitor.mjs
         env:
@@ -60,10 +62,10 @@ jobs:
           NODE
       - name: Save listing history
         run: |
-          if ! git diff --quiet -- data/state.json; then
+          if ! git diff --quiet -- data/state.json data/reference/makes-models.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/state.json
-            git commit -m "Update monitored listing history"
+            git add data/state.json data/reference/makes-models.json
+            git commit -m "Update monitored listing history and vehicle reference index"
             git push
           fi
