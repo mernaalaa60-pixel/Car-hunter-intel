@@ -9,6 +9,7 @@ state.listings ??= {};
 const feeds = (sourceConfig.feeds ?? []).filter(feed =>
   feed && typeof feed.url === "string" && feed.authorized === true
 );
+const locationTerms = sourceConfig.includeLocationTerms ?? ["Cairo", "Giza", "القاهرة", "الجيزة"];
 const alerts = [];
 
 function tagValue(xml, wanted) {
@@ -27,6 +28,10 @@ function priceOf(value) {
     .find(n => n >= 10000 && n <= 100000000);
   return found ?? null;
 }
+function isInTargetArea(value) {
+  const normalized = String(value).toLowerCase();
+  return locationTerms.some(term => normalized.includes(String(term).toLowerCase()));
+}
 
 for (const feed of feeds) {
   try {
@@ -42,7 +47,9 @@ for (const feed of feeds) {
       const link = tagValue(entry, "link") || entry.match(/<link[^>]+href=["']([^"']+)/i)?.[1] || "";
       if (!title || !link) continue;
       const description = tagValue(entry, "description") || tagValue(entry, "summary") || tagValue(entry, "content");
-      const price = priceOf(title + " " + description);
+      const locationText = title + " " + description;
+      if (!isInTargetArea(locationText)) continue;
+      const price = priceOf(locationText);
       const previous = state.listings[link];
       const now = new Date().toISOString();
       const current = { title, link, source: feed.name || new URL(feed.url).hostname, price, lastSeenAt: now, firstSeenAt: previous?.firstSeenAt || now };
@@ -53,7 +60,7 @@ for (const feed of feeds) {
       }
       state.listings[link] = current;
     }
-    console.log("Read " + entries.length + " entries from " + (feed.name || feed.url));
+    console.log("Read " + entries.length + " feed entries from " + (feed.name || feed.url));
   } catch (error) {
     console.error("Feed error for " + (feed.name || feed.url) + ": " + error.message);
   }
