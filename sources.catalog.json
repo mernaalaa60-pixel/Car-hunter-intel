@@ -43,6 +43,55 @@
       "type": "Public marketplace search",
       "automation": "permission_required",
       "notes": "Permission request sent; wait for an explicit response before automated access."
+    },
+    {
+      "name": "EgyCarShop",
+      "url": "https://www.egycarshop.com/en",
+      "type": "Free public listings; private sellers and dealer/importer inventory",
+      "automation": "permission_required",
+      "notes": "New candidate. Public pages show listing data and free advertising, but free advertising is not a data-reuse license. Terms include intellectual-property restrictions; request written permission or an official feed."
+    },
+    {
+      "name": "AutoEG",
+      "url": "https://autoeg.co/en",
+      "type": "Public marketplace and dealer storefront inventory",
+      "automation": "permission_required",
+      "notes": "New candidate. Public inventory and dealer pages are visible; no confirmed open API/feed or reuse permission found."
+    },
+    {
+      "name": "Motolaza",
+      "url": "https://motolaza.com/en",
+      "type": "Public used-car marketplace",
+      "automation": "permission_required",
+      "notes": "New candidate. Public listings and search are visible; no confirmed open API/feed or reuse permission found."
+    },
+    {
+      "name": "Souq Mahally",
+      "url": "https://eg.souqmahally.com/en/cars",
+      "type": "Public car showroom directory and listing search",
+      "automation": "permission_required",
+      "notes": "New candidate. Public search and showroom inventory; no confirmed open API/feed or reuse permission found."
+    },
+    {
+      "name": "Faisal Auto",
+      "url": "https://faisalauto.com/inventory/",
+      "type": "Dealer inventory",
+      "automation": "permission_required",
+      "notes": "New candidate. Public dealer inventory page; ask dealer for a free inventory export/feed or written permission."
+    },
+    {
+      "name": "El Deeb Cars",
+      "url": "https://eldeebcarstrading.com/en/used-cars",
+      "type": "Dealer inventory",
+      "automation": "permission_required",
+      "notes": "New candidate. Public used-car inventory; ask dealer for a free feed or permission to monitor its own inventory."
+    },
+    {
+      "name": "Toyota Egypt Automark",
+      "url": "https://toyota.com.eg/en/used-cars/search",
+      "type": "Manufacturer/dealer certified used inventory",
+      "automation": "permission_required",
+      "notes": "New candidate. Public used-car search; current page indicates a small used inventory. Ask for an official inventory feed or written permission."
     }
   ],
   "automatedFeeds": [],
@@ -54,9 +103,13 @@
     }
   ],
   "nextSteps": [
-    "Check for a documented, free RSS/Atom/API feed from publishers and verify its terms.",
-    "Use only feeds explicitly authorized for automated monitoring.",
-    "Keep manual discovery links available while permissions are pending.",
-    "Do not enable an automated source merely because its pages are public or robots.txt permits crawling."
+    "Prioritize direct dealer feeds: ask each dealer for a free CSV/JSON export, RSS feed, or read-only inventory endpoint for its own stock.",
+    "Ask marketplaces for a free authorized API/RSS/data partnership; no publisher is treated as authorized until written permission is received.",
+    "Check each candidate's terms, robots.txt, and technical feed documentation before adding an automated connector; robots.txt is not a license.",
+    "Implement and test robust RSS/Atom parsing, source-specific adapters only where permitted, data validation, deduplication, stale-listing detection, and source health reporting.",
+    "Connect the monitor's normalized listing store to the dashboard; currently the dashboard and GitHub monitor are separate.",
+    "Build a defensible asking-price comparison model from historical comparable listings; do not present asking prices as completed sale prices.",
+    "Add listing fields for paint status, seller type, source, first-seen date, last-seen date, and listing URL; paint status must remain unknown unless explicitly supplied.",
+    "Keep manual link-out discovery available for sources that do not grant automated access."
   ]
 }
