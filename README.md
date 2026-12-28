@@ -13,6 +13,10 @@ A free, permission-aware used-car listing monitor for Cairo and Giza.
 - Facebook Marketplace is intentionally excluded.
 - No paid APIs, paid scraping services, login automation, CAPTCHA bypass, or anti-bot circumvention.
 
+## Free discovery sources
+
+See [`sources.catalog.json`](./sources.catalog.json) for the current free-source register, including manual search links and each source's automation permission status. AutoRadar is listed as a manual link-out search tool only; it is not treated as a licensed data feed. Marketplace pages remain manual-only until the publisher explicitly authorizes automated access or supplies an official feed/API.
+
 ## Important: no live sources are connected yet
 
 `sources.json` currently has an empty `feeds` array. The scheduler is installed, but it will not discover cars until a publisher provides an RSS/Atom feed and explicitly authorizes automated use, or grants a data license/API. A public webpage or a permissive robots.txt alone is not treated as permission to aggregate marketplace listings.
