@@ -9,6 +9,8 @@ A free, permission-aware used-car listing monitor for Cairo and Giza.
 - New-listing and lower-price-change detection.
 - Cairo/Giza text filter, configurable in `sources.json`.
 - Listing history committed to this repository.
+- Open vehicle make/model taxonomy imported from `gor3a/vehicle-makes-models` under ODbL 1.0, with attribution documented in `data/reference/README.md`.
+- A workflow step builds `data/reference/makes-models.json` from the CSV taxonomy before each monitor run.
 - Optional Telegram alerts through repository Actions secrets.
 - Facebook Marketplace is intentionally excluded.
 - No paid APIs, paid scraping services, login automation, CAPTCHA bypass, or anti-bot circumvention.
