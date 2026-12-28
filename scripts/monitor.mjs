@@ -11,14 +11,18 @@ const feeds = (sourceConfig.feeds ?? []).filter(feed =>
 );
 const alerts = [];
 
-function textOf(xml, name) {
-  const match = xml.match(new RegExp("<(?:[\\w.-]+:)?" + name + "\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + name + "\\s*>", "i"));
-  return match ? match[1].replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
-    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">").replace(/&#39;/g, "'").trim() : "";
+function tagValue(xml, wanted) {
+  for (const match of xml.matchAll(/<(?:[A-Za-z0-9_.-]+:)?([A-Za-z0-9_.-]+)\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_.-]+:)?\1\s*>/gi)) {
+    if (match[1].toLowerCase() === wanted.toLowerCase()) {
+      return match[2].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+        .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">").replace(/&#39;/g, "'").trim();
+    }
+  }
+  return "";
 }
 function priceOf(value) {
-  const found = [...String(value).matchAll(/(?:EGP|LE|جنيه|ج\\.م)?\\s*([\\d,]{5,})(?:\\s*(?:EGP|LE|جنيه|ج\\.م))?/gi)]
+  const found = [...String(value).matchAll(/(?:EGP|LE|جنيه|ج\.م)?\s*([\d,]{5,})(?:\s*(?:EGP|LE|جنيه|ج\.م))?/gi)]
     .map(m => Number(m[1].replaceAll(",", "")))
     .find(n => n >= 10000 && n <= 100000000);
   return found ?? null;
@@ -32,15 +36,16 @@ for (const feed of feeds) {
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const xml = await response.text();
-    const entries = [...xml.matchAll(/<(item|entry)\\b[^>]*>([\\s\\S]*?)<\\/(?:item|entry)\\s*>/gi)];
+    const entries = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)\s*>/gi)];
     for (const [, , entry] of entries) {
-      const title = textOf(entry, "title");
-      const link = textOf(entry, "link") || entry.match(/<link[^>]+href=["']([^"']+)/i)?.[1] || "";
+      const title = tagValue(entry, "title");
+      const link = tagValue(entry, "link") || entry.match(/<link[^>]+href=["']([^"']+)/i)?.[1] || "";
       if (!title || !link) continue;
-      const description = textOf(entry, "description") || textOf(entry, "summary") || textOf(entry, "content");
+      const description = tagValue(entry, "description") || tagValue(entry, "summary") || tagValue(entry, "content");
       const price = priceOf(title + " " + description);
       const previous = state.listings[link];
-      const current = { title, link, source: feed.name || new URL(feed.url).hostname, price, lastSeenAt: new Date().toISOString(), firstSeenAt: previous?.firstSeenAt || new Date().toISOString() };
+      const now = new Date().toISOString();
+      const current = { title, link, source: feed.name || new URL(feed.url).hostname, price, lastSeenAt: now, firstSeenAt: previous?.firstSeenAt || now };
       if (!previous && process.env.FIRST_RUN_ALERTS === "true") {
         alerts.push("NEW LISTING\n" + title + "\n" + link + (price ? "\nAsking: EGP " + price.toLocaleString("en-US") : ""));
       } else if (previous?.price && price && price < previous.price) {
