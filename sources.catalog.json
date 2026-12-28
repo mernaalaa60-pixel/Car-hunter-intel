@@ -92,6 +92,34 @@
       "type": "Manufacturer/dealer certified used inventory",
       "automation": "permission_required",
       "notes": "New candidate. Public used-car search; current page indicates a small used inventory. Ask for an official inventory feed or written permission."
+    },
+    {
+      "name": "Hatgebk",
+      "url": "https://hatgebk.com/en",
+      "type": "Public Egyptian new/used car listings and model guides",
+      "automation": "manual_only_until_terms_verified",
+      "notes": "New discovery candidate; listings and official distributor prices are visible. No open API/feed or automated reuse licence verified. Keep as manual link-out pending terms review."
+    },
+    {
+      "name": "Sylndr",
+      "url": "https://sylndr.com/",
+      "type": "Egyptian used-car retailer inventory",
+      "automation": "manual_only_until_terms_verified",
+      "notes": "Discovered through AutoRadar's listed search coverage. No open feed or data reuse permission verified."
+    },
+    {
+      "name": "Fabrika",
+      "url": "https://fabrika.com.eg/",
+      "type": "Egyptian used-car marketplace / inventory",
+      "automation": "manual_only_until_terms_verified",
+      "notes": "Discovered through AutoRadar's listed search coverage. No open feed or data reuse permission verified."
+    },
+    {
+      "name": "4Swapp",
+      "url": "https://4swapp.com/",
+      "type": "Egyptian car marketplace",
+      "automation": "manual_only_until_terms_verified",
+      "notes": "Discovered through AutoRadar's listed search coverage. No open feed or data reuse permission verified."
     }
   ],
   "automatedFeeds": [],
@@ -121,7 +149,10 @@
       "license": "ODbL 1.0 for data; MIT for code",
       "permittedUse": "Use as make/model/generation/engine taxonomy and normalize car records, while complying with ODbL attribution and share-alike requirements.",
       "limitation": "Not a used-car listing feed, not Egyptian live inventory, and not a source of current asking prices.",
-      "notes": "Includes Egypt-market nameplates such as Speranza and El Nasr; project states 216 makes, 3,640 models, 8,102 generations and 31,520 engine variants."
+      "notes": "Includes Egypt-market nameplates such as Speranza and El Nasr; project states 216 makes, 3,640 models, 8,102 generations and 31,520 engine variants. The 3,641-row makes/models CSV has now been copied into this repository at data/reference/makes-models.csv. Source attribution and ODbL terms are documented in data/reference/README.md.",
+      "integrationStatus": "IMPORTED",
+      "repositoryPath": "data/reference/makes-models.csv",
+      "rowCount": 3641
     },
     {
       "name": "Licensed vehicle statistics, Egypt 2024 (CAPMAS)",
@@ -150,5 +181,13 @@
     "status": "NO APPROVED LIVE USED-CAR FEEDS",
     "explanation": "The only currently verified reusable dataset is vehicle reference/taxonomy data. It improves make/model normalization but cannot supply fresh used-car listings or price drops.",
     "nextImplementation": "Add licensed reference taxonomy; keep live listing connectors disabled until a source provides an explicit reusable feed/API or a licence clearly covering automated monitoring and intended use."
-  }
+  },
+  "discoveryNotes": [
+    {
+      "name": "AutoRadar search coverage",
+      "url": "https://autoradar.tech/about/",
+      "status": "FREE MANUAL DISCOVERY",
+      "notes": "AutoRadar says it searches ContactCars, OpenSooq, Sylndr, Fabrika, 4Swapp and Toyota Egypt and links to original listings. Treat it as a manual search/link-out tool, not an automated data feed."
+    }
+  ]
 }
