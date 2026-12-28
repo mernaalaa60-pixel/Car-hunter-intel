@@ -17,6 +17,16 @@ A free, permission-aware used-car listing monitor for Cairo and Giza.
 
 See [`sources.catalog.json`](./sources.catalog.json) for the current free-source register, including manual search links and each source's automation permission status. AutoRadar is listed as a manual link-out search tool only; it is not treated as a licensed data feed. Marketplace pages remain manual-only until the publisher explicitly authorizes automated access or supplies an official feed/API.
 
+## Verified open/reference datasets
+
+- **Vehicle taxonomy:** [gor3a/vehicle-makes-models](https://github.com/gor3a/vehicle-makes-models). The repository states that its data is licensed under ODbL 1.0 and its code under MIT. Use this for make/model/generation/engine normalization only, with required attribution and share-alike compliance. It is not a live listing or asking-price feed.
+- **CAPMAS licensed vehicle statistics 2024:** [Transport Data Commons record](https://static.transport-data.org/@capmas/licensed-vehicle-statistics-egypt-2024). The dataset page marks it public but does not specify a licence. Do not reuse the data until its terms are confirmed. It is aggregate vehicle-stock context, not used-car advertisements.
+- **Hatla2ee 2026 dataset mirror:** [Hugging Face dataset](https://huggingface.co/datasets/mo-hug-me/used-car-listings-dataset-from-hatla2ee2026) contains 13.7k rows but explicitly reports an unknown licence. Excluded from ingestion, redistribution, and valuation training until rights and provenance are established.
+
+## Current open-source eligibility result
+
+There is currently no verified free and authorized live used-car listing feed in the source register. The verified ODbL vehicle taxonomy can improve vehicle normalization, but it cannot power new-listing or price-drop alerts. Public datasets with missing or unknown licences are not treated as open for reuse.
+
 ## Important: no live sources are connected yet
 
 `sources.json` currently has an empty `feeds` array. The scheduler is installed, but it will not discover cars until a publisher provides an RSS/Atom feed and explicitly authorizes automated use, or grants a data license/API. A public webpage or a permissive robots.txt alone is not treated as permission to aggregate marketplace listings.
