@@ -53,7 +53,7 @@ for (const feed of feeds) {
       const previous = state.listings[link];
       const now = new Date().toISOString();
       const current = { title, link, source: feed.name || new URL(feed.url).hostname, price, firstSeenAt: previous?.firstSeenAt || now };
-      if (!previous && process.env.FIRST_RUN_ALERTS === "true") {
+      if (!previous && state.initialized === true) {
         alerts.push("NEW LISTING\n" + title + "\n" + link + (price ? "\nAsking: EGP " + price.toLocaleString("en-US") : ""));
       } else if (previous?.price && price && price < previous.price) {
         alerts.push("PRICE REDUCTION\n" + title + "\nOld: EGP " + previous.price.toLocaleString("en-US") + "\nNew: EGP " + price.toLocaleString("en-US") + "\n" + link);
@@ -66,6 +66,7 @@ for (const feed of feeds) {
   }
 }
 
+state.initialized = true;
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(statePath, JSON.stringify(state, null, 2) + "\n");
 const token = process.env.TELEGRAM_BOT_TOKEN;
