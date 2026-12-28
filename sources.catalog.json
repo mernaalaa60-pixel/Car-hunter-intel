@@ -1,0 +1,62 @@
+{
+  "project": "Car Hunter Intel",
+  "policy": "Free-only; permission-aware; no login automation, CAPTCHA bypass, paid APIs, or unauthorized scraping.",
+  "manualDiscovery": [
+    {
+      "name": "AutoRadar",
+      "url": "https://autoradar.tech/",
+      "type": "Free multi-site search and link-out",
+      "automation": "manual_only",
+      "notes": "Useful for manually discovering listings across Egyptian car sites. Its public availability does not grant permission to harvest its results or the underlying marketplaces."
+    },
+    {
+      "name": "OpenSooq Egypt",
+      "url": "https://eg.opensooq.com/en/cars",
+      "type": "Public marketplace search",
+      "automation": "permission_required",
+      "notes": "Use manually unless written authorization or an official feed/API is obtained."
+    },
+    {
+      "name": "Hatla2ee",
+      "url": "https://www.hatla2ee.com/",
+      "type": "Public marketplace search",
+      "automation": "permission_required",
+      "notes": "Use manually unless written authorization or an official feed/API is obtained."
+    },
+    {
+      "name": "ContactCars",
+      "url": "https://www.contactcars.com/",
+      "type": "Public marketplace search",
+      "automation": "permission_required",
+      "notes": "Permission request sent; wait for an explicit response before automated access."
+    },
+    {
+      "name": "Carsdar",
+      "url": "https://carsdar.com/",
+      "type": "Public marketplace search",
+      "automation": "permission_required",
+      "notes": "Permission request sent; wait for an explicit response before automated access."
+    },
+    {
+      "name": "Dubizzle Egypt",
+      "url": "https://www.dubizzle.com.eg/en/vehicles/cars-for-sale/",
+      "type": "Public marketplace search",
+      "automation": "permission_required",
+      "notes": "Permission request sent; wait for an explicit response before automated access."
+    }
+  ],
+  "automatedFeeds": [],
+  "notDataSources": [
+    {
+      "name": "Egypt government open-data policy material",
+      "url": "https://mcit.gov.eg/Upcont/Documents/Reports%20and%20Documents_1412026000_Open_Data%20Policy_14012026.pdf",
+      "reason": "A general open-data licensing framework is not itself a used-car listing dataset."
+    }
+  ],
+  "nextSteps": [
+    "Check for a documented, free RSS/Atom/API feed from publishers and verify its terms.",
+    "Use only feeds explicitly authorized for automated monitoring.",
+    "Keep manual discovery links available while permissions are pending.",
+    "Do not enable an automated source merely because its pages are public or robots.txt permits crawling."
+  ]
+}
