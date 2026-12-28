@@ -111,5 +111,44 @@
     "Build a defensible asking-price comparison model from historical comparable listings; do not present asking prices as completed sale prices.",
     "Add listing fields for paint status, seller type, source, first-seen date, last-seen date, and listing URL; paint status must remain unknown unless explicitly supplied.",
     "Keep manual link-out discovery available for sources that do not grant automated access."
-  ]
+  ],
+  "openReferenceData": [
+    {
+      "name": "vehicle-makes-models",
+      "url": "https://github.com/gor3a/vehicle-makes-models",
+      "category": "vehicle_reference_data",
+      "status": "FREE & AUTHORIZED — REFERENCE DATA ONLY",
+      "license": "ODbL 1.0 for data; MIT for code",
+      "permittedUse": "Use as make/model/generation/engine taxonomy and normalize car records, while complying with ODbL attribution and share-alike requirements.",
+      "limitation": "Not a used-car listing feed, not Egyptian live inventory, and not a source of current asking prices.",
+      "notes": "Includes Egypt-market nameplates such as Speranza and El Nasr; project states 216 makes, 3,640 models, 8,102 generations and 31,520 engine variants."
+    },
+    {
+      "name": "Licensed vehicle statistics, Egypt 2024 (CAPMAS)",
+      "url": "https://static.transport-data.org/@capmas/licensed-vehicle-statistics-egypt-2024",
+      "category": "market_context",
+      "status": "PUBLIC — LICENSE UNSTATED; DO NOT REUSE UNTIL TERMS CONFIRMED",
+      "license": "Not specified on dataset page",
+      "permittedUse": "Discovery/reference only until licence and reuse terms are verified.",
+      "limitation": "Vehicle stock statistics, not individual used-car listings, dealer inventory or asking prices."
+    }
+  ],
+  "excludedDatasets": [
+    {
+      "name": "Used car listings dataset from Hatla2ee 2026 (Hugging Face)",
+      "url": "https://huggingface.co/datasets/mo-hug-me/used-car-listings-dataset-from-hatla2ee2026",
+      "status": "PAUSED — LICENSE UNKNOWN",
+      "reason": "Dataset page shows 13.7k rows but license is explicitly unknown. Do not import, redistribute, or train valuation models on it until the uploader clarifies rights and provenance."
+    },
+    {
+      "name": "Egypt used-car listing datasets mirrored on Kaggle/GitHub",
+      "status": "UNVERIFIED",
+      "reason": "A public download or open-source analysis project does not establish rights to underlying marketplace listing data. Require explicit dataset licence and provenance before use."
+    }
+  ],
+  "automationReadiness": {
+    "status": "NO APPROVED LIVE USED-CAR FEEDS",
+    "explanation": "The only currently verified reusable dataset is vehicle reference/taxonomy data. It improves make/model normalization but cannot supply fresh used-car listings or price drops.",
+    "nextImplementation": "Add licensed reference taxonomy; keep live listing connectors disabled until a source provides an explicit reusable feed/API or a licence clearly covering automated monitoring and intended use."
+  }
 }
